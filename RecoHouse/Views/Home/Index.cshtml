@@ -1,0 +1,509 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+    List<RecoHouse.Entities.ProductSale> vehicles = ViewBag.Vehicles;
+}
+
+
+<section class="home" id="home">
+
+    <h3 data-speed="-2" class="home-parallax">Find your dream ride</h3>
+
+    <img data-speed="5" class="home-parallax" src="~/image/recohouse.png" alt="">
+
+    <a href="/Home/Index#featured" class="btn">Explore bikes or scooty</a>
+    <a href="/Home/ProductSale" class="btn">Sell bikes or scooty</a>
+
+</section>
+
+<section class="icons-container">
+
+    <div class="icons">
+        <i class="fas fa-home"></i>
+        <div class="content">
+            <h3>4+</h3>
+            <p>branches</p>
+        </div>
+    </div>
+
+    <div class="icons">
+        <i class="fa-regular fa-face-smile"></i>
+        <div class="content">
+            <h3>1000+</h3>
+            <p> Happy Riders</p>
+        </div>
+    </div>
+
+    <div class="icons">
+        <i class="fa-solid fa-user-check"></i>
+        <div class="content">
+            <h3>50+</h3>
+            <p>Daily clients</p>
+        </div>
+    </div>
+
+    <div class="icons">
+        <i class="fas fa-users"></i>
+        <div class="content">
+            <h3>500+</h3>
+            <p>Two-Wheeler Clients</p>
+        </div>
+    </div>
+
+</section>
+
+@*<section class="vehicles" id="vehicles">
+
+    <h1 class="heading">  <span>popular vehicles</span> </h1>
+
+    <div class="swiper vehicles-slider">
+
+        <div class="swiper-wrapper">
+
+            <div class="swiper-slide box">
+                <img src="~/image/duke.jpeg" alt="duke">
+                <div class="content">
+                    <h3>new model</h3>
+                    <div class="price"> <span>price : </span> $62,000/- </div>
+                    <p>
+                        new
+                        <span class="fas fa-circle"></span> 2021
+                        <span class="fas fa-circle"></span> automatic
+                        <span class="fas fa-circle"></span> petrol
+                        <span class="fas fa-circle"></span> 183mph
+                    </p>
+                    <a href="/Home/Interested?productId=100" class="btn">Interested</a>
+                </div>
+            </div>
+
+            <div class="swiper-slide box">
+                <img src="~/image/hero honda super splendor.jpeg" alt="">
+                <div class="content">
+                    <h3>new model</h3>
+                    <div class="price"> <span>price : </span> $62,000/- </div>
+                    <p>
+                        new
+                        <span class="fas fa-circle"></span> 2021
+                        <span class="fas fa-circle"></span> automatic
+                        <span class="fas fa-circle"></span> petrol
+                        <span class="fas fa-circle"></span> 183mph
+                    </p>
+                    <a href="/Home/Interested?productId=101" class="btn">Interested</a>
+                </div>
+            </div>
+
+            <div class="swiper-slide box">
+                <img src="~/image/hero hunk.jpeg" alt="">
+                <div class="content">
+                    <h3>new model</h3>
+                    <div class="price"> <span>price : </span> $62,000/- </div>
+                    <p>
+                        new
+                        <span class="fas fa-circle"></span> 2021
+                        <span class="fas fa-circle"></span> automatic
+                        <span class="fas fa-circle"></span> petrol
+                        <span class="fas fa-circle"></span> 183mph
+                    </p>
+                    <a href="/Home/Interested?productId=102" class="btn">Interested</a>
+                </div>
+            </div>
+
+            <div class="swiper-slide box">
+                <img src="~/image/ns 200 black&white.jpeg" alt="">
+                <div class="content">
+                    <h3>new model</h3>
+                    <div class="price"> <span>price : </span> $62,000/- </div>
+                    <p>
+                        new
+                        <span class="fas fa-circle"></span> 2021
+                        <span class="fas fa-circle"></span> automatic
+                        <span class="fas fa-circle"></span> petrol
+                        <span class="fas fa-circle"></span> 183mph
+                    </p>
+                    <a href="/Home/Interested?productId=103" class="btn">Interested</a>
+                </div>
+            </div>
+
+            <div class="swiper-slide box">
+                <img src="~/image/ns 200.jpeg" alt="">
+                <div class="content">
+                    <h3>new model</h3>
+                    <div class="price"> <span>price : </span> $62,000/- </div>
+                    <p>
+                        new
+                        <span class="fas fa-circle"></span> 2021
+                        <span class="fas fa-circle"></span> automatic
+                        <span class="fas fa-circle"></span> petrol
+                        <span class="fas fa-circle"></span> 183mph
+                    </p>
+                    <a href="/Home/Interested?productId=104" class="btn">Interested</a>
+                </div>
+            </div>
+
+            <div class="swiper-slide box">
+                <img src="~/image/pulsar 150.jpeg" alt="">
+                <div class="content">
+                    <h3>new model</h3>
+                    <div class="price"> <span>price : </span> $62,000/- </div>
+                    <p>
+                        new
+                        <span class="fas fa-circle"></span> 2021
+                        <span class="fas fa-circle"></span> automatic
+                        <span class="fas fa-circle"></span> petrol
+                        <span class="fas fa-circle"></span> 183mph
+                    </p>
+                    <a href="/Home/Interested?productId=105" class="btn">Interested</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="swiper-pagination"></div>
+
+    </div>
+
+</section>*@
+
+@*<section class="services" id="services">
+
+    <h1 class="heading">  <span>Services</span> </h1>
+
+    <div class="box-container">
+
+        <div class="box">
+            <i class="fa-solid fa-motorcycle"></i>
+            <h3>Bike and Scooty Exchange</h3>
+            <p></p>
+            <a href="#" class="btn"> read more</a>
+        </div>
+
+
+
+        <div class="box">
+            <i class="fa-solid fa-calculator"></i>
+            <h3>Tax calculator</h3>
+            <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corporis, nisi.</p>
+            <a href="#" class="btn"> read more</a>
+        </div>
+
+        <div class="box">
+            <i class="fas fa-car-battery"></i>
+            <h3>battery replacement</h3>
+            <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corporis, nisi.</p>
+            <a href="#" class="btn"> read more</a>
+        </div>
+
+        <div class="box">
+            <i class="fa-solid fa-toolbox"></i>
+            <h3>Servicing and Repairs</h3>
+            <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corporis, nisi.</p>
+            <a href="#" class="btn"> read more</a>
+        </div>
+
+        <div class="box">
+            <i class="fas fa-headset"></i>
+            <h3>Customer Support</h3>
+            <p></p>
+            <a href="#" class="btn"> read more</a>
+        </div>
+
+    </div>
+
+</section>*@
+<section class="featured" id="featured">
+
+    <h1 class="heading"> <span>Choose Your Dream Ride</span> </h1>
+
+    <div class="swiper featured-slider">
+
+        <div class="swiper-wrapper">
+            @{
+                int loop = 0;
+                foreach (var item in vehicles)
+                {
+                    <div class="swiper-slide box">
+                        <img src="/image/UploadedFiles/@item.PhotoLocation" alt="">
+                        <div class="content">
+                            <h3>@item.ProductName</h3>
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <div class="price">Rs. @item.Price /-</div>
+                            <a href="/Home/Interested?productId=@item.Id" class="btn">Buy</a>
+                        </div>
+                    </div>
+                    loop++;
+                }
+            }
+
+
+            @*<div class="swiper-slide box">
+                <img src="~/image/aviator.jpg" alt="">
+                <div class="content">
+                    <h3>new model</h3>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="price">$55,000/-</div>
+                    <a href="/Home/Interested?productId=2" class="btn">Interested</a>
+                </div>
+            </div>
+
+            <div class="swiper-slide box">
+                <img src="~/image/rayzr.jpg" alt="">
+                <div class="content">
+                    <h3>new model</h3>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="price">$55,000/-</div>
+                    <a href="/Home/Interested?productId=3" class="btn">Interested</a>
+                </div>
+            </div>
+
+            <div class="swiper-slide box">
+                <img src="~/image/dioblue.jpg" alt="">
+                <div class="content">
+                    <h3>new model</h3>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="price">$55,000/-</div>
+                    <a href="/Home/Interested?productId=4" class="btn">Interested</a>
+                </div>
+            </div>*@
+
+        </div>
+
+        <div class="swiper-pagination"></div>
+
+    </div>
+
+    @*<div class="swiper featured-slider">
+
+        <div class="swiper-wrapper">
+
+            <div class="swiper-slide box">
+                <img src="~/image/fascino.jpg" alt="">
+                <div class="content">
+                    <h3>new model</h3>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="price">$55,000/-</div>
+                    <a href="/Home/Interested?productId=5" class="btn">Interested</a>
+                </div>
+            </div>
+
+            <div class="swiper-slide box">
+                <img src="~/image/vespablack.jpg" alt="">
+                <div class="content">
+                    <h3>new model</h3>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="price">$55,000/-</div>
+                    <a href="/Home/Interested?productId=6" class="btn">Interested</a>
+                </div>
+            </div>
+
+            <div class="swiper-slide box">
+                <img src="~/image/aprilla_scooter.jpg" alt="aprilla">
+                <div class="content">
+                    <h3>new model</h3>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="price">$55,000/-</div>
+                    <a href="/Home/Interested?productId=7" class="btn">Interested</a>
+                </div>
+            </div>
+
+            <div class="swiper-slide box">
+                <img src="~/image/ntorqnewmodel.jpeg" alt="">
+                <div class="content">
+                    <h3>new model</h3>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="price">$55,000/-</div>
+                    <a href="/Home/Interested?productId=8" class="btn">Interested</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="swiper-pagination"></div>
+
+    </div>*@
+
+</section>
+
+@*<section class="newsletter">
+
+    <h3>Subscribe our Reco House for latest updates</h3>
+    <p>We will help you getting your dream bike with a reasonable price.</p>
+
+    <form action="">
+        <input type="email" placeholder="enter your email">
+        <input type="submit" value="subscribe">
+    </form>
+
+</section>*@
+
+<section class="reviews" id="reviews">
+
+    <h1 class="heading"> <span>client's Review</span> </h1>
+
+    <div class="swiper review-slider">
+
+        <div class="swiper-wrapper">
+
+            <div class="swiper-slide box">
+                <img src="~/image/roshila.jpg" alt="">
+                <div class="content">
+                    <p>I have never thought getting my dream bike would be this easy.</p>
+                    <h3>Miss.Roshila</h3>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-slide box">
+                <img src="~/image/sumanshah.jpg" alt="">
+                <div class="content">
+                    <p>Trust me guys,beleive in Mitrapark reco house.</p>
+                    <h3>Suman Shah</h3>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-slide box">
+                <img src="~/image/anzal.jpg" alt="">
+                <div class="content">
+                    <p>I am happy because I found it.Thank you guys.</p>
+                    <h3>-Anzal</h3>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-slide box">
+                <img src="~/image/aashima.jpg" alt="">
+                <div class="content">
+                    <p>Thank you Mitrapark reco house for such a wonderful services.</p>
+                    <h3>Aashima</h3>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-slide box">
+                <img src="~/image/pragyan.jpg" alt="">
+                <div class="content">
+                    <p>I have looked so many places for two-wheeler and but I got here.</p>
+                    <h3>Pragyan Bhujel</h3>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-slide box">
+                <img src="~/image/bipin.jpg" alt="">
+                <div class="content">
+                    <p>Finding two-wheeler is hard but not here.</p>
+                    <h3>Bipin Karki</h3>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="swiper-pagination"></div>
+
+    </div>
+
+</section>
+
+<section class="contact" id="contact">
+
+    <h1 class="heading"><span></span>contact us</h1>
+
+    <div class="row">
+
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3532.1444691180013!2d85.34330081490157!3d27.712825382789557!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb194d00c89f69%3A0x7314646e2189b879!2sKATHMANDU%20RECONDITION%20HOUSE!5e0!3m2!1sen!2snp!4v1660916607018!5m2!1sen!2snp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <form method="post" action="/Home/GetInTouch">
+            <h3>get in touch</h3>
+            <input type="text" placeholder="your name" name="Name" class="box" required>
+            <input type="email" placeholder="your email" name="Email" class="box" required>
+            <input type="text" placeholder="subject" class="box" name="Subject" required>
+            <textarea placeholder="your message" class="box" cols="30" rows="10" name="Message" required></textarea>
+            <input type="submit" value="send message" class="btn">
+        </form>
+
+    </div>
+
+</section>

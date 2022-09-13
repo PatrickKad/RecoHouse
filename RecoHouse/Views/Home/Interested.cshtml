@@ -1,0 +1,76 @@
+﻿@model RecoHouse.Entities.Interested
+
+@{
+    ViewData["Title"] = "Interested";
+    RecoHouse.Entities.ProductSale productInfo = ViewBag.ProductDetails;
+}
+
+<div class="row pb-5">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="col-md-12 text-center" style="padding-top:50px;">
+                <img src="/image/UploadedFiles/@productInfo.PhotoLocation" style="border-radius:100px;width:400px;height:400px;font-weight:900;">
+                <h1>
+                    <strong id="">@productInfo.ProductName &nbsp; | &nbsp; @productInfo.BrandName</strong>
+                </h1>
+                <h3 class="text-info">
+                    <strong id="">Rs. @productInfo.Price /-</strong>
+                </h3>
+                <h4>No Plate : @productInfo.NoPlate &nbsp; | &nbsp; Distance Covered : @productInfo.DistanceCovered KM</h4>
+                <h4>@*Email : @productInfo.Email &nbsp; | &nbsp; MobileNo : @productInfo.MobileNo &nbsp;*@Mileage : @productInfo.MilegPerKm KM/Litre | &nbsp; Address : @productInfo.Address</h4>
+                @if (!string.IsNullOrEmpty(productInfo.Remarks))
+                {
+                    <h5>Remarks : @productInfo.Remarks</h5>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="login-form-container active">
+            @*<a href="/Home/Index" id="close-login-form" class="fas fa-times" aria-hidden="true"></a>*@
+            @*<span id="close-login-form" class="fas fa-times" aria-hidden="true"></span>*@
+            <form asp-action="Interested">
+                <h2>Make a request</h2>
+                <hr />
+
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="form-group" style="display:none">
+                    <label asp-for="ProductId" class="control-label"></label>
+                    <input asp-for="ProductId" class="box" />
+                    <span asp-validation-for="ProductId" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Email" class="control-label"></label>
+                    <input asp-for="Email" class="box" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="MobileNo" class="control-label"></label>
+                    <div class="input-group mb-3">
+                        <span class="input-group-text" id="basic-addon3">+977</span>
+                        <input asp-for="MobileNo" class="form-control" type="number" aria-describedby="basic-addon3"/>
+                    </div>
+                    <span asp-validation-for="MobileNo" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="WhyInterested" class="control-label"></label>
+                    <input asp-for="WhyInterested" class="box" />
+                    <span asp-validation-for="WhyInterested" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="FullName" class="control-label"></label>
+                    <input asp-for="FullName" class="box" />
+                    <span asp-validation-for="FullName" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Age" class="control-label"></label>
+                    <input asp-for="Age" class="box" />
+                    <span asp-validation-for="Age" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <input type="submit" value="Apply" class="btn" />
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,80 @@
+﻿@model RecoHouse.Entities.ProductSale
+
+@{
+    ViewData["Title"] = "ProductSale";
+}
+
+<div class="row pb-5">
+    <div class="col-md-5">
+        <div class="login-form-container active">
+            <a href="/Home/Index" id="close-login-form" class="fas fa-times" aria-hidden="true"></a>
+            <form asp-action="ProductSale" enctype="multipart/form-data">
+                <h2>Add your product for sale</h2>
+                <hr />
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="form-group">
+                    <label asp-for="ProductName" class="control-label"></label>
+                    <input asp-for="ProductName" class="box" />
+                    <span asp-validation-for="ProductName" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="MilegPerKm" class="control-label"></label>
+                    <input asp-for="MilegPerKm" class="box" />
+                    <span asp-validation-for="MilegPerKm" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Price" class="control-label"></label>
+                    <input asp-for="Price" class="box" />
+                    <span asp-validation-for="Price" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="UploadedFile" class="control-label"></label>
+                    <input asp-for="UploadedFile" type="file" accept=".jpg,.jpeg,.png,.gif," class="box" />
+                    <span asp-validation-for="UploadedFile" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="BrandName" class="control-label"></label>
+                    <input asp-for="BrandName" class="box" />
+                    <span asp-validation-for="BrandName" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="DistanceCovered" class="control-label"></label>
+                    <input asp-for="DistanceCovered" class="box" />
+                    <span asp-validation-for="DistanceCovered" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="NoPlate" class="control-label"></label>
+                    <input asp-for="NoPlate" class="box" />
+                    <span asp-validation-for="NoPlate" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Email" class="control-label"></label>
+                    <input asp-for="Email" class="box" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="MobileNo" class="control-label"></label>
+                    <div class="input-group mb-3">
+                        <span class="input-group-text" id="basic-addon3">+977</span>
+                        <input asp-for="MobileNo" class="form-control" type="number" aria-describedby="basic-addon3" />
+                    </div>
+
+                    <span asp-validation-for="MobileNo" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Address" class="control-label"></label>
+                    <input asp-for="Address" class="box" />
+                    <span asp-validation-for="Address" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Remarks" class="control-label"></label>
+                    <input asp-for="Remarks" class="box" />
+                    <span asp-validation-for="Remarks" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <input type="submit" value="Create" class="btn btn-primary" />
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

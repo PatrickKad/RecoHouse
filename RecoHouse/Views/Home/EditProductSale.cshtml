@@ -1,0 +1,98 @@
+﻿@model RecoHouse.Entities.ProductSale
+
+@{
+    ViewData["Title"] = "Edit Product Sale";
+}
+
+<div class="row pb-5">
+        <div class="col-md-8">
+        <div class="card">
+            <div class="col-md-12 text-center" style="padding-top:50px;">
+                <img src="/image/UploadedFiles/@Model.PhotoLocation" style="border-radius:100px;width:400px;height:400px;font-weight:900;">
+                <h1>
+                    <strong id="">@Model.ProductName &nbsp; | &nbsp; @Model.BrandName</strong>
+                </h1>
+                <h3 class="text-info">
+                    <strong id="">Rs. @Model.Price /-</strong>
+                </h3>
+                <h4>No Plate : @Model.NoPlate &nbsp; | &nbsp; Distance Covered : @Model.DistanceCovered KM</h4>
+                <h4>Email : @Model.Email &nbsp; | &nbsp; MobileNo : @Model.MobileNo &nbsp; | Mileage : @Model.MilegPerKm KM/Litre | &nbsp; Address : @Model.Address</h4>
+                @if (!string.IsNullOrEmpty(Model.Remarks))
+                {
+                    <h5>Remarks : @Model.Remarks</h5>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="login-form-container active">
+            @*<a href="/Home/Index" id="close-login-form" class="fas fa-times" aria-hidden="true"></a>*@
+            <form asp-action="EditProductSale" enctype="multipart/form-data" >
+                <h2>Edit products info</h2>
+                <hr />
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+
+                <input asp-for="Id" class="box" style="display:none" />
+                <div class="form-group">
+                    <label asp-for="ProductName" class="control-label"></label>
+                    <input asp-for="ProductName" class="box" />
+                    <span asp-validation-for="ProductName" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="MilegPerKm" class="control-label"></label>
+                    <input asp-for="MilegPerKm" class="box" />
+                    <span asp-validation-for="MilegPerKm" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Price" class="control-label"></label>
+                    <input asp-for="Price" class="box" />
+                    <span asp-validation-for="Price" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="UploadedFile" class="control-label"></label>
+                    <input asp-for="UploadedFile" type="file" accept=".jpg,.jpeg,.png,.gif," class="box" />
+                    <span asp-validation-for="UploadedFile" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="BrandName" class="control-label"></label>
+                    <input asp-for="BrandName" class="box" />
+                    <span asp-validation-for="BrandName" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="DistanceCovered" class="control-label"></label>
+                    <input asp-for="DistanceCovered" class="box" />
+                    <span asp-validation-for="DistanceCovered" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="NoPlate" class="control-label"></label>
+                    <input asp-for="NoPlate" class="box" />
+                    <span asp-validation-for="NoPlate" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Email" class="control-label"></label>
+                    <input asp-for="Email" class="box" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="MobileNo" class="control-label"></label>
+                    <input asp-for="MobileNo" class="box" />
+                    <span asp-validation-for="MobileNo" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Address" class="control-label"></label>
+                    <input asp-for="Address" class="box" />
+                    <span asp-validation-for="Address" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Remarks" class="control-label"></label>
+                    <input asp-for="Remarks" class="box" />
+                    <span asp-validation-for="Remarks" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary"><i class="fa fa-save">&nbsp;</i>Edit Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

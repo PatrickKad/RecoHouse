@@ -1,0 +1,175 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject Microsoft.AspNetCore.Http.IHttpContextAccessor httpContext
+@inject RecoHouse.Services.Interfaces.ITokenService _tokenService;
+@inject IConfiguration _configuration;
+@{
+
+    string token = httpContext.HttpContext.Session.GetString("Token") ?? string.Empty;
+    var roleName = "";
+    if (!string.IsNullOrEmpty(token))
+    {
+        roleName = _tokenService.GetTokenValue(_configuration["Jwt:Key"].ToString(), token);
+    }
+    bool isAdminLogin = roleName == "Admin";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - RecoHouse</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    @*<link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/RecoHouse.styles.css" asp-append-version="true" />*@
+    <link rel="stylesheet" href="~/css/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/swiper@7/swiper-bundle.min.css" />
+
+    <!--  awesome font ko link  -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!--awesome icon link-->
+    <script src="https://kit.fontawesome.com/1ea45ac2b3.js" crossorigin="anonymous"></script>
+    <!-- custom css file link  -->
+
+
+</head>
+<body>
+    @*    <header>
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+    <div class="container-fluid">
+    <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">RecoHouse</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+    aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+    <ul class="navbar-nav flex-grow-1">
+    <li class="nav-item">
+    <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+    </li>
+    <li class="nav-item">
+    <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    </li>
+    </ul>
+    <partial name="_LoginPartial" />
+    </div>
+    </div>
+    </nav>
+    </header>*@
+    <style>
+        .no-underline {
+            text-decoration: none;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        label {
+            font-size: 14px;
+        }
+
+        .alert {
+            position: relative;
+            padding: 1rem 1rem;
+            margin-bottom: 1rem;
+            font-size: 16px;
+            border: 1px solid transparent;
+            border-radius: 4.25rem;
+        }
+
+        body {
+            font-size: 14px;
+        }
+    </style>
+    <header class="header">
+        @*<h1>@userName</h1>*@
+        <img src="~/image/logo.png"> </img>
+        <div id="menu-btn" class="fas fa-bars"></div>
+
+        <a href="#" class="logo"></span> </a>
+
+        <nav class="navbar">
+            <a href="/Home/Index" class="no-underline">Home</a>
+            @*<a href="#vehicles" class="no-underline">Bikes</a>*@
+            @*<a href="#services" class="no-underline">Services</a>*@
+            <a href="/Home/Index#featured" class="no-underline">Vehicles</a>
+            <a href="/Home/Index#reviews" class="no-underline">reviews</a>
+            <a href="/Home/Index#contact" class="no-underline">contact</a>
+            @if (isAdminLogin)
+            {
+                <a href="/Home/Report" class="no-underline">Report</a>
+            }
+        </nav>
+
+        @if (isAdminLogin)
+        {
+            <div id="login-btn">
+                <a class="btn" href="/Login/Index">Logout</a>
+                <i class="fa-regular fa-user"></i>
+            </div>
+        }
+
+    </header>
+
+    <div class="px-5" style="margin-top:100px">
+        <main role="main" class="">
+            <div flashes></div>
+            @RenderBody()
+        </main>
+    </div>
+
+    <section class="footer" id="footer">
+
+        <div class="box-container">
+
+            <div class="box">
+                <h3>our branches</h3>
+                <a href="#"> <i class="fas fa-map-marker-alt"></i> Mitrapark </a>
+                <a href="#"> <i class="fas fa-map-marker-alt"></i> Kalanki </a>
+                <a href="#"> <i class="fas fa-map-marker-alt"></i> Jhapa </a>
+                <a href="#"> <i class="fas fa-map-marker-alt"></i> Pokhara </a>
+
+            </div>
+
+            <div class="box">
+                <h3>quick links</h3>
+                <a href="/Home/Index"> <i class="fas fa-arrow-right"></i> home </a>
+                @*<a href="#vehicles"> <i class="fas fa-arrow-right"></i> vehicles </a>*@
+                @*<a href="#"> <i class="fas fa-arrow-right"></i> services </a>*@
+                <a href="/Home/Index#featured"> <i class="fas fa-arrow-right"></i> Vehicles </a>
+                <a href="/Home/Index#reviews"> <i class="fas fa-arrow-right"></i> reviews </a>
+                <a href="/Home/Index#contact"> <i class="fas fa-arrow-right"></i> contact </a>
+            </div>
+
+            <div class="box">
+                <h3>contact info</h3>
+                <a href="#"> <i class="fas fa-phone"></i> +97714420215 </a>
+                <a href="#"> <i class="fas fa-phone"></i> 9844685540 </a>
+                <a href="#"> <i class="fas fa-envelope"></i> recohouse.mitrapark@gmail.com </a>
+                <a href="#"> <i class="fas fa-map-marker-alt"></i>Mitrapark,Chabahil </a>
+            </div>
+
+            <div class="box">
+                <h3>contact info</h3>
+                <a href="#"> <i class="fab fa-facebook-f"></i> facebook </a>
+                <a href="#"> <i class="fab fa-twitter"></i> twitter </a>
+                <a href="#"> <i class="fab fa-instagram"></i> instagram </a>
+                <a href="#"> <i class="fab fa-linkedin"></i> linkedin </a>
+                <a href="#"> <i class="fab fa-pinterest"></i> pinterest </a>
+            </div>
+
+        </div>
+
+        <div class="credit"> created by Mitrapark reco House | all rights reserved </div>
+
+    </section>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script src="https://unpkg.com/swiper@7/swiper-bundle.min.js"></script>
+
+    <script src="~/js/script.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

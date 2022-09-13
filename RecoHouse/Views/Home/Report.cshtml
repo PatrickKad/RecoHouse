@@ -1,0 +1,181 @@
+﻿@using RecoHouse.Entities
+@model RecoHouse.Models.ReportVm
+
+@{
+    ViewData["Title"] = "ProductSale";
+    IEnumerable<ProductSale> productSales = ViewBag.ProductSaleReport;
+    IEnumerable<Interested> interesteds = ViewBag.InterestedReport;
+    IEnumerable<GetInTouch> messages = ViewBag.Messages;
+}
+
+<div class="row">
+    <h1 class="p-0">Product Sales Information</h1>
+    <table id="datatable" class="table table-sm table-striped table-bordered text-center">
+        <thead>
+            <tr>
+                <th>ProductId</th>
+                <th>Photo</th>
+                <th>Product Name</th>
+                <th>Price</th>
+                <th>MilegPerKm</th>
+                <th>BrandName</th>
+                <th>DistanceCovered</th>
+                <th>NoPlate</th>
+                <th>Email</th>
+                <th>MobileNo</th>
+                <th>Address</th>
+                <th>Remarks</th>
+                <th>Status</th>
+                <th>#</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                var loop = 1;
+                foreach (var item in productSales)
+                {
+                    <tr>
+                        <td>@item.Id</td>
+                        <td><img src="/image/UploadedFiles/@item.PhotoLocation" style="height:100px"></td>
+                        <td> @item.ProductName</td>
+                        <td> @item.Price</td>
+                        <td> @item.MilegPerKm</td>
+                        <td> @item.BrandName</td>
+                        <td> @item.DistanceCovered</td>
+                        <td> @item.NoPlate</td>
+                        <td> @item.Email</td>
+                        <td> @item.MobileNo</td>
+                        <td> @item.Address</td>
+                        <td> @item.Remarks</td>
+                        <td>
+                            @if (item.Approved)
+                            {
+                                <span class="badge bg-primary text-white">Approved</span>
+                            }
+                            @if (item.RecStatus == "D")
+                            {
+                                <span class="badge bg-primary text-white">Deleted</span>
+                            }
+                        </td>
+                        <td>
+                            @if (item.Approved)
+                            {
+                                <a href="/Home/DisApproveProductSale?productId=@item.Id" class="btn p-2 btn-block bg-success text-white">Disapprove</a>
+                            }
+                            else
+                            {
+                                <a href="/Home/ApproveProductSale?productId=@item.Id" class="btn p-2 btn-block bg-danger text-white">Approve</a>
+                            }
+                            <a href="/Home/EditProductSale?productId=@item.Id" class="btn p-2 btn-block bg-info text-white">Edit</a>
+                            @if (item.RecStatus == "D")
+                            {
+                                <a href="/Home/CancelProductSale?productId=@item.Id" class="btn p-2 btn-block bg-primary text-white">Undo Delete</a>
+                            }
+                            else
+                            {
+                                <a href="/Home/CancelProductSale?productId=@item.Id" class="btn p-2 btn-block bg-warning text-white">Delete</a>
+                            }
+                        </td>
+                    </tr>
+                    loop++;
+                }
+            }
+        </tbody>
+    </table>
+</div>
+
+<br />
+<br />
+<br />
+<br />
+<div class="row">
+    <h1 class="p-0">Interested Product Information</h1>
+
+    <table id="datatable" class="table table-sm table-striped table-bordered table-responsive text-center">
+        <thead>
+            <tr>
+                <th>ProductId</th>
+                <th>Photo</th>
+                <th>Product Name</th>
+                <th>Price</th>
+                <th>MilegPerKm</th>
+                <th>BrandName</th>
+                <th>DistanceCovered</th>
+                <th>NoPlate</th>
+                <th>Owner Email</th>
+                <th>Owner MobileNo</th>
+                <th>Buyer Name</th>
+                <th>Buyer Email</th>
+                <th>Buyer MobileNo</th>
+                <th>Why Interested</th>
+                <th>Buyer Age</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                var loop2 = 1;
+                foreach (var item in interesteds)
+                {
+                    var interestedItem = productSales.Where(x => x.Id == item.ProductId && x.RecStatus == "A").FirstOrDefault();
+
+                    if (interestedItem != null)
+                    {
+                        <tr>
+                            <td>@item.ProductId</td>
+                            <td><img src="/image/UploadedFiles/@interestedItem.PhotoLocation" style="height:100px"></td>
+                            <td> @interestedItem.ProductName</td>
+                            <td> @interestedItem.Price</td>
+                            <td> @interestedItem.MilegPerKm</td>
+                            <td> @interestedItem.BrandName</td>
+                            <td> @interestedItem.DistanceCovered</td>
+                            <td> @interestedItem.NoPlate</td>
+                            <td> @interestedItem.Email</td>
+                            <td> @interestedItem.MobileNo</td>
+                            <td> @item.FullName</td>
+                            <td> @item.Email</td>
+                            <td> @item.MobileNo</td>
+                            <td> @item.WhyInterested</td>
+                            <td> @item.Age</td>
+                        </tr>
+                        loop2++;
+                    }
+
+                }
+            }
+        </tbody>
+    </table>
+</div>
+<br />
+<br />
+<br />
+<br />
+<div class="row">
+    <h1 class="p-0">Messages</h1>
+    <table id="datatable" class="table table-sm table-striped table-bordered table-responsive text-center">
+        <thead>
+            <tr>
+                <th>Sn</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Subject</th>
+                <th>Message</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                var loop3 = 1;
+                foreach (var item in messages)
+                {
+                    <tr>
+                        <td>@loop3</td>
+                        <td> @item.Name</td>
+                        <td> @item.Email</td>
+                        <td> @item.Subject</td>
+                        <td> @item.Message</td>
+                    </tr>
+                    loop3++;
+                }
+            }
+        </tbody>
+    </table>
+</div>

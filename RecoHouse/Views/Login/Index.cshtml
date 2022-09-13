@@ -1,0 +1,65 @@
+﻿@model RecoHouse.Entities.User
+
+@{
+    ViewData["Title"] = "Login";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - RecoHouse</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    @*<link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/RecoHouse.styles.css" asp-append-version="true" />*@
+    <link rel="stylesheet" href="~/css/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/swiper@7/swiper-bundle.min.css" />
+
+    <!--  awesome font ko link  -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!--awesome icon link-->
+    <script src="https://kit.fontawesome.com/1ea45ac2b3.js" crossorigin="anonymous"></script>
+    <!-- custom css file link  -->
+
+
+</head>
+<body>
+    <div class="row">
+        <div class="col-md-4"></div>
+        <div class="col-lg-4 pt-5">
+            <div class="login-form-container active" style="">
+                <form method="post">
+                    <div class="row">
+                        <h3>Please login to continue!</h3>
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <div class="">
+                            @*<label asp-for="Username" class="control-label"></label>*@
+                            <input asp-for="Username" placeholder="UserName" class="box form-control" />
+                            <span asp-validation-for="Username" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            @*<label asp-for="Password" class="control-label"></label>*@
+                            <input asp-for="Password" type="password" placeholder="Password" class="box" />
+                            <span asp-validation-for="Password" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <input type="submit" value="Login" class="btn" />
+                        </div>
+                        <div flashes></div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4"></div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script src="https://unpkg.com/swiper@7/swiper-bundle.min.js"></script>
+
+    <script src="~/js/script.js"></script>
+</body>
+</html>
